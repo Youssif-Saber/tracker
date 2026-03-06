@@ -180,6 +180,7 @@
   <div class="tab" onclick="switchTab('fitness')">Wed Fitness</div>
   <div class="tab" onclick="switchTab('progress')">Progress</div>
   <div class="tab" onclick="switchTab('history')">History</div>
+  <div class="tab" onclick="switchTab('plan')">The Plan</div>
 </div>
 
 <div class="main">
@@ -490,7 +491,403 @@
     <div id="historyTable"></div>
   </div>
 
-</div>
+  <!-- ═══ PLAN TAB ═══ -->
+  <div id="tab-plan" class="hidden">
+
+    <!-- Internal nav -->
+    <div style="display:flex; gap:0; overflow-x:auto; border:1px solid var(--border); margin-bottom:20px; background:var(--surface);">
+      <a href="#p-phases" style="padding:10px 16px; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold); text-decoration:none; border-right:1px solid var(--border); white-space:nowrap; flex-shrink:0;">Phases</a>
+      <a href="#p-schedule" style="padding:10px 16px; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none; border-right:1px solid var(--border); white-space:nowrap; flex-shrink:0;">Schedule</a>
+      <a href="#p-meals" style="padding:10px 16px; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none; border-right:1px solid var(--border); white-space:nowrap; flex-shrink:0;">Meals</a>
+      <a href="#p-training" style="padding:10px 16px; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none; border-right:1px solid var(--border); white-space:nowrap; flex-shrink:0;">Training</a>
+      <a href="#p-rules" style="padding:10px 16px; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); text-decoration:none; white-space:nowrap; flex-shrink:0;">Rules</a>
+    </div>
+
+    <!-- HERO STRIP -->
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--gold); padding:20px 20px; margin-bottom:20px; display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--border);">
+      <div style="background:var(--surface2); padding:16px 14px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--gold);line-height:1;">100kg</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px;">Start</div></div>
+      <div style="background:var(--surface2); padding:16px 14px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--gold);line-height:1;">85kg</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px;">Target</div></div>
+      <div style="background:var(--surface2); padding:16px 14px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--gold);line-height:1;">~15kg</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px;">To Lose</div></div>
+      <div style="background:var(--surface2); padding:16px 14px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--gold);line-height:1;">5 Days</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px;">Active/Week</div></div>
+      <div style="background:var(--surface2); padding:16px 14px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--gold);line-height:1;">6 Mo</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px;">Duration</div></div>
+    </div>
+
+    <!-- ── PHASES ── -->
+    <div id="p-phases" class="card card-accent-gold">
+      <div class="card-header"><div class="card-title">📅 6-Month Phases</div></div>
+      <div class="card-body" style="padding:0;">
+
+        <div style="border-bottom:1px solid var(--border); padding:16px 18px; border-left:3px solid var(--gold);">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:4px;">Month 1–2 · Build the Habit</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;margin-bottom:10px;">Target: 96–97kg</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Training</div>
+              <ul style="list-style:none;font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:3px;">
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Light weight, form first</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Wed fitness day begins</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Fri LISS cardio only</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Stop 2–3 reps from failure</li>
+              </ul>
+            </div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Nutrition</div>
+              <ul style="list-style:none;font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:3px;">
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>2,000–2,100 kcal/day</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>150g+ protein daily</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Track every meal</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Cut liquid calories</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-bottom:1px solid var(--border); padding:16px 18px; border-left:3px solid #b06020;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;color:#b06020;text-transform:uppercase;margin-bottom:4px;">Month 3–4 · Accelerate</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;margin-bottom:10px;">Target: 90–92kg</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Training</div>
+              <ul style="list-style:none;font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:3px;">
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>4 sets on main lifts</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Add HIIT after Fri cardio</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Run 3–4km continuous</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Track weights every session</li>
+              </ul>
+            </div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Nutrition</div>
+              <ul style="list-style:none;font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:3px;">
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>1,900–2,000 kcal/day</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Protein 150–160g</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Meal prep 2×/week</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>One controlled refeed/week</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:16px 18px; border-left:3px solid var(--green);">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:4px;">Month 5–6 · Lock In</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;margin-bottom:10px;">Target: 85–87kg</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Training</div>
+              <ul style="list-style:none;font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:3px;">
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Train close to failure</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Drop sets on isolations</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Run 5km continuous</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Optional 5th gym day</li>
+              </ul>
+            </div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Nutrition</div>
+              <ul style="list-style:none;font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:3px;">
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>1,850–1,950 kcal/day</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Protein 160g+</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Whole foods priority</li>
+                <li style="padding-left:12px;position:relative;"><span style="position:absolute;left:0;color:var(--muted2);">—</span>Flexible on social days</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── WEIGHT PROJECTION ── -->
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:16px;">
+      <div style="background:var(--surface2);padding:14px 10px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Start</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold);">100<span style="font-size:12px;">kg</span></div></div>
+      <div style="background:var(--surface2);padding:14px 10px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Mo 1</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold);">98<span style="font-size:12px;">kg</span></div></div>
+      <div style="background:var(--surface2);padding:14px 10px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Mo 2</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold);">96<span style="font-size:12px;">kg</span></div></div>
+      <div style="background:var(--surface2);padding:14px 10px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Mo 3</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold);">93<span style="font-size:12px;">kg</span></div></div>
+      <div style="background:var(--surface2);padding:14px 10px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Mo 4</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold);">90<span style="font-size:12px;">kg</span></div></div>
+      <div style="background:var(--surface2);padding:14px 10px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Mo 5</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold);">88<span style="font-size:12px;">kg</span></div></div>
+      <div style="background:var(--surface2);padding:14px 10px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Mo 6</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--green);">85–87<span style="font-size:11px;">kg</span></div></div>
+    </div>
+
+    <!-- ── WEEKLY SCHEDULE ── -->
+    <div id="p-schedule" class="card card-accent-blue">
+      <div class="card-header"><div class="card-title">📆 Weekly Schedule</div></div>
+      <div class="card-body" style="padding:0;">
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);">
+          <div style="background:var(--surface2);padding:12px 8px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Sun</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--muted2);">Rest</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">Suhoor night</div></div>
+          <div style="background:var(--surface2);padding:12px 8px;border-top:2px solid var(--red);"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Mon</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--red);">Push</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">+ Fast day</div></div>
+          <div style="background:var(--surface2);padding:12px 8px;border-top:2px solid var(--blue);"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Tue</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--blue);">Pull</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">Back · Biceps</div></div>
+          <div style="background:var(--surface2);padding:12px 8px;border-top:2px solid var(--gold);"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Wed</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--gold);">Fitness</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">Run·Swim·Spa</div></div>
+          <div style="background:var(--surface2);padding:12px 8px;border-top:2px solid var(--green);"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Thu</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--green);">Lower</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">+ Fast day</div></div>
+          <div style="background:var(--surface2);padding:12px 8px;border-top:2px solid #e8a020;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Fri</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#e8a020;">Cardio</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">LISS + Core</div></div>
+          <div style="background:var(--surface2);padding:12px 8px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Sat</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--muted2);">Rest</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">Full recovery</div></div>
+        </div>
+        <div style="padding:14px 18px;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);">
+          <strong style="color:var(--text);">Fasting:</strong> Mon & Thu voluntary fast. Suhoor Sun night for Mon. Suhoor Wed night for Thu. Train during the fast. Break fast at Iftar (Maghrib).
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEAL PLAN ── -->
+    <div id="p-meals" class="card card-accent-green">
+      <div class="card-header"><div class="card-title">🍗 7-Day Meal Plan</div></div>
+      <div class="card-body" style="padding:0;">
+
+        <!-- Sunday -->
+        <div style="border-bottom:1px solid var(--border);padding:14px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;">Sun</span>
+              <span class="tag tag-gold">+ Suhoor</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:var(--surface2);color:var(--text);">~1,970 kcal</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:#0a1e12;color:var(--green);">~148g P</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Breakfast</div><div style="font-size:11px;color:#aaa;">3 eggs + toast + apple</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Lunch</div><div style="font-size:11px;color:#aaa;">Shish tawook 250g + rice + salad</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Dinner + Suhoor</div><div style="font-size:11px;color:#aaa;">Yogurt 200g + banana + nuts · Suhoor before Fajr</div></div>
+          </div>
+        </div>
+
+        <!-- Monday FAST -->
+        <div style="border-bottom:1px solid var(--border);padding:14px 18px;background:#0a120e;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--green);">Mon ☽</span>
+              <span class="tag tag-green">FAST</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:var(--surface2);color:var(--text);">~1,310 kcal</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:#0a1e12;color:var(--green);">~95g P</span>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--green);font-style:italic;">Iftar: chicken + rice · Night meal: eggs + baladi bread + fruit</div>
+        </div>
+
+        <!-- Tuesday -->
+        <div style="border-bottom:1px solid var(--border);padding:14px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;">Tue</span>
+            <div style="display:flex;gap:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:var(--surface2);color:var(--text);">~1,890 kcal</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:#0a1e12;color:var(--green);">~138g P</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Breakfast</div><div style="font-size:11px;color:#aaa;">2 eggs + baladi + orange</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Lunch</div><div style="font-size:11px;color:#aaa;">Shawarma plate 250g + rice + salad</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Dinner</div><div style="font-size:11px;color:#aaa;">Greek yogurt 200g + fruit</div></div>
+          </div>
+        </div>
+
+        <!-- Wednesday -->
+        <div style="border-bottom:1px solid var(--border);padding:14px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;">Wed</span>
+              <span class="tag tag-gold">+ Suhoor</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:var(--surface2);color:var(--text);">~1,980 kcal</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:#0a1e12;color:var(--green);">~152g P</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Breakfast</div><div style="font-size:11px;color:#aaa;">3 eggs + toast + apple</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Lunch</div><div style="font-size:11px;color:#aaa;">Grilled kofta 220g + rice + salad</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Dinner + Suhoor</div><div style="font-size:11px;color:#aaa;">Yogurt 300g + nuts 20g · Suhoor before Fajr</div></div>
+          </div>
+        </div>
+
+        <!-- Thursday FAST -->
+        <div style="border-bottom:1px solid var(--border);padding:14px 18px;background:#0a120e;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--green);">Thu ☽</span>
+              <span class="tag tag-green">FAST</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:var(--surface2);color:var(--text);">~1,310 kcal</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:#0a1e12;color:var(--green);">~95g P</span>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--green);font-style:italic;">Iftar: kofta/chicken + rice · Night meal: eggs + baladi bread + fruit</div>
+        </div>
+
+        <!-- Friday -->
+        <div style="border-bottom:1px solid var(--border);padding:14px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;">Fri</span>
+            <div style="display:flex;gap:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:var(--surface2);color:var(--text);">~1,960 kcal</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:#0a1e12;color:var(--green);">~155g P</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Breakfast</div><div style="font-size:11px;color:#aaa;">2 eggs + baladi + orange</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Lunch</div><div style="font-size:11px;color:#aaa;">Grilled fish 300g + rice + salad</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Dinner</div><div style="font-size:11px;color:#aaa;">Greek yogurt 200g + banana + nuts</div></div>
+          </div>
+        </div>
+
+        <!-- Saturday -->
+        <div style="border-bottom:1px solid var(--border);padding:14px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;">Sat</span>
+            <div style="display:flex;gap:6px;">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:var(--surface2);color:var(--text);">~1,870 kcal</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:2px 8px;background:#0a1e12;color:var(--green);">~140g P</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Breakfast</div><div style="font-size:11px;color:#aaa;">2 eggs + baladi + orange</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Lunch</div><div style="font-size:11px;color:#aaa;">Shish tawook 250g + rice + salad</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;">Dinner</div><div style="font-size:11px;color:#aaa;">Greek yogurt 200g + fruit</div></div>
+          </div>
+        </div>
+
+        <div style="padding:14px 18px;font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);">
+          <strong style="color:var(--text);">Rules:</strong> No liquid calories · Protein first every meal · Grilled not fried · One plate no seconds · Stop eating 2hrs before sleep · 3L water daily
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TRAINING SUMMARY ── -->
+    <div id="p-training" class="card card-accent-red">
+      <div class="card-header"><div class="card-title">🏋️ Training Summary</div></div>
+      <div class="card-body" style="padding:0;">
+
+        <!-- Monday Push -->
+        <div style="border-bottom:1px solid var(--border);padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:8px;height:8px;background:var(--red);flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;">Monday</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--red);">Push — Chest · Shoulders · Triceps</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--red);font-size:10px;">→</span>Incline DB Press — 4×8–12</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--red);font-size:10px;">→</span>Machine Chest Press — 3×10–14</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--red);font-size:10px;">→</span>Seated DB Shoulder Press — 3×10–12</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--red);font-size:10px;">→</span>Cable Lateral Raise — 3×12–15</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--red);font-size:10px;">→</span>Tricep Rope Pushdown — 3×12–15</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--red);font-size:10px;">→</span>Overhead Cable Extension — 3×12–15</div>
+          </div>
+        </div>
+
+        <!-- Tuesday Pull -->
+        <div style="border-bottom:1px solid var(--border);padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:8px;height:8px;background:var(--blue);flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;">Tuesday</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--blue);">Pull — Back · Biceps · Rear Delt</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--blue);font-size:10px;">→</span>Lat Pulldown Wide — 4×8–12</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--blue);font-size:10px;">→</span>Seated Cable Row — 4×10–12</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--blue);font-size:10px;">→</span>Single-Arm DB Row — 3×10–12 each</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--blue);font-size:10px;">→</span>Rear Delt Fly — 3×12–15</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--blue);font-size:10px;">→</span>Alternating DB Curl — 3×10–14</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--blue);font-size:10px;">→</span>Hammer Curl — 3×10–12</div>
+          </div>
+        </div>
+
+        <!-- Wednesday Fitness -->
+        <div style="border-bottom:1px solid var(--border);padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:8px;height:8px;background:var(--gold);flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;">Wednesday</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--gold);">Fitness Day — Country Club</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;">→</span>Run: Month 1–2 walk/run intervals · Month 3–4: 3–4km · Month 5–6: 5km</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;">→</span>Swim: 20–25 min freestyle laps</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;">→</span>Mobility: hip flexors · cat-cow · world's greatest stretch</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--gold);font-size:10px;">→</span>Spa: Sauna 10–15 min → Cold shower → Jacuzzi 10 min → Steam room</div>
+          </div>
+        </div>
+
+        <!-- Thursday Lower -->
+        <div style="border-bottom:1px solid var(--border);padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:8px;height:8px;background:var(--green);flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;">Thursday</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--green);">Lower — Legs · Glutes · Core</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);font-size:10px;">→</span>Leg Press — 4×10–14</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);font-size:10px;">→</span>Bulgarian Split Squat — 3×10–12 each</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);font-size:10px;">→</span>Lying Leg Curl — 3×12–15</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);font-size:10px;">→</span>Hip Thrust — 4×10–14</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);font-size:10px;">→</span>Leg Extension — 3×12–15</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);font-size:10px;">→</span>Calf Raise — 3×15–20</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);font-size:10px;">→</span>Plank — 3×30–60 sec</div>
+          </div>
+        </div>
+
+        <!-- Friday Cardio -->
+        <div style="border-bottom:1px solid var(--border);padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:8px;height:8px;background:#e8a020;flex-shrink:0;"></div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;">Friday</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#e8a020;">Cardio + Core</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:#e8a020;font-size:10px;">→</span>Treadmill incline / Bike LISS — 30–35 min</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:#e8a020;font-size:10px;">→</span>Hanging Knee Raise — 3×12–15</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:#e8a020;font-size:10px;">→</span>Cable Crunch — 3×15–20</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:#e8a020;font-size:10px;">→</span>Side Plank — 3×25–40 sec each</div>
+            <div style="font-size:12px;color:#aaa;padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:#e8a020;font-size:10px;">→</span>Dead Bug — 3×8–10 each</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 18px;font-size:12px;color:var(--muted);line-height:1.7;">
+          <strong style="color:var(--text);">Back-friendly:</strong> No squats or deadlifts. All exercises chosen to load legs and glutes without spinal compression.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NON-NEGOTIABLES ── -->
+    <div id="p-rules" class="card">
+      <div class="card-header"><div class="card-title">⚡ Non-Negotiables</div></div>
+      <div class="card-body" style="padding:0;">
+
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">01</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Hit protein every day.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">150g+ no matter what. This is the single number that protects your muscle while losing fat.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">02</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">No liquid calories.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Water, black coffee, unsweetened tea only. Saves 300–500 kcal daily without changing a single meal.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">03</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Grilled not fried.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Every protein source. Fried adds 150–300 invisible calories to each meal.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">04</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">7–8 hours sleep.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Non-negotiable. Poor sleep tanks fat loss, kills testosterone, and spikes hunger hormones.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">05</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Never miss twice.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Miss a day? Fine. Miss two in a row? That's a pattern. Get back the very next day.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">06</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Track your weight weekly.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Daily average, not daily obsession. The trend over 4 weeks is what matters.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">07</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Don't binge after fasting.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Iftar is a meal, not a feast. Eat your planned plate, wait 20 minutes, then decide if you're still hungry.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">08</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Form before weight.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Joints adapt slower than muscles. Bad form equals injury equals 6 weeks off.</div></div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 18px;align-items:flex-start;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--muted2);line-height:1;flex-shrink:0;width:32px;">09</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;">Months 3–4 are the hardest.</div><div style="font-size:12px;color:var(--muted);line-height:1.5;">Results are there but not dramatic yet. This is where most people quit. Push through — month 5 is when it all clicks.</div></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end tab-plan -->
+
+</div><!-- end main -->
 
 <script>
 // ── STATE ──
